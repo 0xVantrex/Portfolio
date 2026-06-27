@@ -1,858 +1,2638 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sikuche Callagan — Full-Stack Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --green: #3DFF47;
-    --black: #080808;
-    --surface: #111111;
-    --surface2: #181818;
-    --border: #222222;
-    --text: #f0f0f0;
-    --muted: #888888;
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* NAV */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--black);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 60px;
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  .logo-mark {
-    width: 32px;
-    height: 32px;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: color 0.15s;
-  }
-
-  .nav-links a:hover { color: var(--text); }
-
-  .nav-cta {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--black) !important;
-    background: var(--green);
-    padding: 7px 18px;
-    border-radius: 4px;
-    letter-spacing: 0.02em;
-    text-transform: none !important;
-    transition: opacity 0.15s !important;
-  }
-
-  .nav-cta:hover { opacity: 0.85; color: var(--black) !important; }
-
-  /* SECTIONS */
-  section { padding: 100px 0; }
-
-  .container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 1.5rem;
-  }
-
-  /* HERO */
-  #hero {
-    padding: 120px 0 100px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero-inner {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--green);
-    border: 1px solid #1a3d1a;
-    background: #0a1a0a;
-    padding: 5px 14px;
-    border-radius: 100px;
-    margin-bottom: 2.5rem;
-  }
-
-  .hero-tag span {
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-  }
-
-  .hero-name {
-    font-family: var(--font-display);
-    font-size: clamp(48px, 8vw, 88px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin-bottom: 0.3em;
-  }
-
-  .hero-name em {
-    font-style: normal;
-    color: var(--green);
-  }
-
-  .hero-tagline {
-    font-size: clamp(16px, 2.5vw, 20px);
-    color: var(--muted);
-    max-width: 560px;
-    line-height: 1.6;
-    margin-bottom: 3rem;
-  }
-
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--green);
-    color: var(--black);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px 24px;
-    border-radius: 4px;
-    transition: opacity 0.15s;
-  }
-
-  .btn-primary:hover { opacity: 0.85; }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 14px;
-    border: 1px solid var(--border);
-    padding: 12px 24px;
-    border-radius: 4px;
-    transition: border-color 0.15s, color 0.15s;
-  }
-
-  .btn-ghost:hover { border-color: #444; color: var(--text); }
-
-  .hero-stats {
-    display: flex;
-    gap: 3rem;
-    margin-top: 4rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .stat-num {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--green);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  /* ABOUT */
-  #about { border-bottom: 1px solid var(--border); }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .about-text p {
-    color: var(--muted);
-    margin-bottom: 1.2rem;
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .about-highlights {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .highlight-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 1rem 1.25rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-  }
-
-  .highlight-icon {
-    width: 32px;
-    height: 32px;
-    background: #0a1a0a;
-    border: 1px solid #1a3d1a;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .highlight-icon svg { width: 16px; height: 16px; stroke: var(--green); }
-
-  .highlight-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-
-  .highlight-desc {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* STACK */
-  #stack { border-bottom: 1px solid var(--border); }
-
-  .stack-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .stack-category {
-    background: var(--black);
-    padding: 1.5rem;
-  }
-
-  .stack-cat-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 1rem;
-  }
-
-  .stack-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tag {
-    font-size: 12px;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 4px;
-    transition: border-color 0.15s, color 0.15s;
-  }
-
-  .tag:hover { border-color: #1a3d1a; color: var(--green); }
-
-  /* PROJECTS */
-  #projects { border-bottom: 1px solid var(--border); }
-
-  .projects-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .project-card {
-    background: var(--black);
-    padding: 2rem 2rem;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2rem;
-    align-items: start;
-    transition: background 0.15s;
-    cursor: default;
-  }
-
-  .project-card:hover { background: var(--surface); }
-
-  .project-number {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--green);
-    letter-spacing: 0.08em;
-    margin-bottom: 0.75rem;
-  }
-
-  .project-name {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
-  }
-
-  .project-desc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.7;
-    max-width: 540px;
-    margin-bottom: 1.25rem;
-  }
-
-  .project-outcome {
-    font-size: 13px;
-    color: var(--green);
-    font-weight: 500;
-    margin-bottom: 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .project-outcome::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .project-tag {
-    font-size: 11px;
-    color: var(--muted);
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: 3px;
-    font-family: 'Courier New', monospace;
-  }
-
-  .project-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-end;
-    flex-shrink: 0;
-  }
-
-  .project-link {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: color 0.15s;
-  }
-
-  .project-link:hover { color: var(--green); }
-
-  .project-link svg { width: 14px; height: 14px; stroke: currentColor; flex-shrink: 0; }
-
-  .live-badge {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #0a1a0a;
-    background: var(--green);
-    padding: 3px 8px;
-    border-radius: 3px;
-  }
-
-  /* CONTACT */
-  #contact { border-bottom: 1px solid var(--border); }
-
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .contact-heading {
-    font-family: var(--font-display);
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-
-  .contact-heading em {
-    font-style: normal;
-    color: var(--green);
-  }
-
-  .contact-sub {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 2rem;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-link-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: var(--muted);
-    transition: color 0.15s;
-  }
-
-  .contact-link-item:hover { color: var(--text); }
-
-  .contact-link-item svg { width: 16px; height: 16px; stroke: currentColor; flex-shrink: 0; }
-
-  /* FOOTER */
-  footer {
-    padding: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .footer-left {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .footer-right {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .footer-right span {
-    color: var(--green);
-  }
-
-  /* SECTION HEADING */
-  .section-heading {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 3rem;
-  }
-
-  .divider { width: 40px; height: 2px; background: var(--green); margin-bottom: 1.5rem; }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 0 1rem; }
-    .nav-links { display: none; }
-    .hero-stats { gap: 2rem; flex-wrap: wrap; }
-    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .project-card { grid-template-columns: 1fr; }
-    .project-links { flex-direction: row; align-items: flex-start; }
-    section { padding: 60px 0; }
-  }
-</style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">
-    <svg class="logo-mark" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="10,10 40,10 50,30 60,10 90,10 50,60" fill="#3DFF47"/>
-      <path d="M62,10 L90,10 L90,38 L75,38 L75,25 L62,25 Z" fill="#3DFF47"/>
-    </svg>
-    Sikuche Callagan
-  </div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#projects">Work</a></li>
-    <li><a href="#contact" class="nav-cta">Hire me</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">
-      <span></span>
-      Available for freelance work
-    </div>
-    <h1 class="hero-name">Full-Stack<br><em>Engineer.</em></h1>
-    <p class="hero-tagline">I build systems that scale — from architecture to deployment. Clean code, secure foundations, and products that actually ship.</p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn-primary">
-        View my work
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sikuche Callagan </title>
+    <meta
+      name="description"
+      content="Full-stack engineer and security researcher based in Nairobi. I build web products that scale with your business and hold under real pressure."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─── RESET ─── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* ─── TOKENS ─── */
+      :root {
+        --black: #080808;
+        --s1: #111111;
+        --s2: #181818;
+        --s3: #222222;
+        --border: #242424;
+        --muted2: #3a3a3a;
+        --muted: #666666;
+        --text: #e8e8e8;
+        --white: #f5f5f5;
+        --green: #3dff47;
+        --green-bg: #0b1a0c;
+
+        --sans: "Inter", sans-serif;
+        --display: "Space Grotesk", sans-serif;
+
+        --radius: 6px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--black);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ─── UTILITIES ─── */
+      .container {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 1.25rem;
+      }
+      .section-title {
+        font-family: var(--display);
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--white);
+        line-height: 1.1;
+      }
+
+      /* ─── REVEAL ANIMATION ─── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s var(--ease),
+          transform 0.7s var(--ease);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.4s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        * {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+
+      /* ─── NAV ─── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        background: var(--black);
+        border-bottom: 1px solid var(--border);
+        transition: transform 0.35s var(--ease);
+      }
+      nav.hidden {
+        transform: translateY(-100%);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--white);
+      }
+
+      /* ── LOGO PLACEHOLDER ──
+       Replace the <div class="logo-placeholder"> below with your actual logo <img> or <svg>.
+       Suggested size: 32×32 px or a wider wordmark. ── */
+      .logo-placeholder {
+        width: 32px;
+        height: 32px;
+        background: var(--s2);
+        border: 1px dashed var(--muted2);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .logo-placeholder span {
+        font-size: 9px;
+        color: var(--muted);
+        letter-spacing: 0;
+        font-weight: 400;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.25rem;
+      }
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: color 0.15s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--green);
+        color: var(--black);
+        padding: 8px 20px;
+        border-radius: var(--radius);
+        letter-spacing: 0.01em;
+        transition: opacity 0.15s;
+      }
+      .btn-cta:hover {
+        opacity: 0.82;
+      }
+
+      .nav-hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        padding: 4px;
+      }
+      .nav-hamburger span {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: var(--text);
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
+      }
+      .nav-hamburger.open span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+      .nav-hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-hamburger.open span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        inset: 62px 0 0 0;
+        background: var(--black);
+        z-index: 199;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        border-top: 1px solid var(--border);
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        font-size: 22px;
+        font-family: var(--display);
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+      .mobile-menu .btn-cta {
+        font-size: 15px;
+        padding: 12px 32px;
+      }
+
+      /* ─── HERO ─── */
+      #hero {
+        padding: 160px 0 90px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-inner {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .hero-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        background: var(--s1);
+        padding: 5px 14px;
+        border-radius: 100px;
+        margin-bottom: 2.25rem;
+      }
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse 2.2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      .hero-h1 {
+        font-family: var(--display);
+        font-size: clamp(42px, 6.5vw, 76px);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: var(--white);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+      }
+      .hero-h1 .line {
+        overflow: hidden;
+      }
+      .hero-h1 .line .inner {
+        display: block;
+        transform: translateY(105%);
+        animation: lineUp 0.75s var(--ease) forwards;
+      }
+      .hero-h1 .line:nth-child(1) .inner {
+        animation-delay: 0.05s;
+      }
+      .hero-h1 .line:nth-child(2) .inner {
+        animation-delay: 0.18s;
+      }
+      .hero-h1 .line:nth-child(3) .inner {
+        animation-delay: 0.3s;
+      }
+      @keyframes lineUp {
+        to {
+          transform: translateY(0);
+        }
+      }
+      .hero-h1 em {
+        font-style: normal;
+        color: var(--green);
+      }
+
+      .hero-sub {
+        font-size: clamp(15px, 2vw, 18px);
+        color: var(--muted);
+        max-width: 520px;
+        line-height: 1.75;
+        margin-bottom: 2.5rem;
+        animation: fadeIn 0.8s ease 0.45s both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        animation: fadeIn 0.8s ease 0.55s both;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--green);
+        color: var(--black);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px 26px;
+        border-radius: var(--radius);
+        transition: opacity 0.15s;
+      }
+      .btn-primary:hover {
+        opacity: 0.82;
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        padding: 13px 26px;
+        border-radius: var(--radius);
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--muted2);
+        color: var(--text);
+      }
+
+      .hero-stats {
+        padding: 2.5rem 2rem;
+        background: var(--s1);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        animation: fadeIn 0.8s ease 0.6s both;
+      }
+      .stat-item {
+      }
+      .stat-num {
+        font-family: var(--display);
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--green);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+        letter-spacing: 0.02em;
+      }
+      .stat-security {
+        grid-column: 1 / -1;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .stat-security-icon {
+        width: 30px;
+        height: 30px;
+        background: var(--green-bg);
+        border: 1px solid #1d4a1e;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .stat-security-icon svg {
+        width: 14px;
+        height: 14px;
+        stroke: var(--green);
+      }
+      .stat-security-text {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .stat-security-text strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      /* ─── MARQUEE ─── */
+      .marquee-section {
+        padding: 0;
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        background: var(--s1);
+      }
+      .marquee-wrapper {
+        display: flex;
+        align-items: center;
+        height: 48px;
+        overflow: hidden;
+      }
+      .marquee-track {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        white-space: nowrap;
+        animation: marquee 28s linear infinite;
+        width: max-content;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee-item {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted2);
+      }
+      .marquee-dot {
+        width: 3px;
+        height: 3px;
+        background: var(--muted2);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ─── ABOUT ─── */
+      #about {
+        padding: 110px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .about-left {
+      }
+      .about-lead {
+        font-size: clamp(17px, 2.2vw, 21px);
+        color: var(--white);
+        line-height: 1.65;
+        margin-bottom: 1.5rem;
+        font-family: var(--display);
+        font-weight: 500;
+      }
+      .about-body {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .about-body p {
+        margin-bottom: 1.1rem;
+      }
+      .about-body strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .about-right {
+      }
+
+      /* ── PHOTO PLACEHOLDER ──
+       Replace this entire .photo-placeholder block with:
+       <img src="your-photo.jpg" alt="Sikuche Callagan" class="about-photo" />
+       Recommended: square or portrait crop, minimum 600×600 px. ── */
+      .photo-placeholder {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        background: var(--s2);
+        border: 1px dashed var(--muted2);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 1.5rem;
+      }
+      .about-photo {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+      }
+      .photo-placeholder-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--s3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .photo-placeholder-icon svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--muted);
+      }
+      .photo-placeholder p {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .highlight-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hcard {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 1rem 1.125rem;
+        background: var(--s1);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        transition: border-color 0.2s;
+      }
+      .hcard:hover {
+        border-color: var(--muted2);
+      }
+      .hcard-icon {
+        width: 34px;
+        height: 34px;
+        background: var(--green-bg);
+        border: 1px solid #1d4a1e;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .hcard-icon svg {
+        width: 15px;
+        height: 15px;
+        stroke: var(--green);
+      }
+      .hcard-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--white);
+        margin-bottom: 3px;
+      }
+      .hcard-desc {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      /* ─── SERVICES ─── */
+      #services {
+        padding: 110px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .services-header {
+        margin-bottom: 3.5rem;
+      }
+      .services-sub {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 480px;
+        margin-top: 1rem;
+        line-height: 1.7;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .service-item {
+        background: var(--black);
+        padding: 2rem 1.75rem;
+        transition: background 0.2s;
+      }
+      .service-item:hover {
+        background: var(--s1);
+      }
+      .service-num {
+        font-family: var(--display);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted2);
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+      }
+      .service-name {
+        font-family: var(--display);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: -0.01em;
+        margin-bottom: 0.75rem;
+        line-height: 1.2;
+      }
+      .service-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+      .service-tag {
+        display: inline-block;
+        margin-top: 1.25rem;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--green);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ─── TESTIMONIALS ─── */
+      #testimonials {
+        padding: 110px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .testimonials-header {
+        margin-bottom: 3.5rem;
+      }
+      .testimonials-sub {
+        font-size: 16px;
+        color: var(--muted);
+        margin-top: 1rem;
+        line-height: 1.7;
+      }
+
+      .carousel-container {
+        position: relative;
+      }
+      .carousel-track {
+        display: grid;
+      }
+      .testimonial-slide {
+        grid-area: 1 / 1;
+        background: var(--s1);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 2.5rem;
+        opacity: 0;
+        transform: translateX(20px);
+        transition:
+          opacity 0.45s var(--ease),
+          transform 0.45s var(--ease);
+        pointer-events: none;
+      }
+      .testimonial-slide.active {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+
+      .t-quote-mark {
+        font-family: var(--display);
+        font-size: 80px;
+        line-height: 0.6;
+        color: var(--s3);
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        display: block;
+        user-select: none;
+      }
+
+      .t-body {
+        font-family: var(--display);
+        font-size: clamp(17px, 2.2vw, 22px);
+        font-weight: 500;
+        color: var(--white);
+        line-height: 1.55;
+        letter-spacing: -0.01em;
+        margin-bottom: 2rem;
+      }
+
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      /* ── TESTIMONIAL AVATAR PLACEHOLDER ──
+       Replace .t-avatar with <img src="client-photo.jpg" class="t-avatar-img" alt="Client name" />
+       Photo should be square, minimum 80×80 px. ── */
+      .t-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--s2);
+        border: 1px dashed var(--muted2);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .t-avatar svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--muted);
+      }
+      .t-avatar-img {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .t-meta {
+      }
+      .t-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--white);
+      }
+      .t-role {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+      }
+      .carousel-dots {
+        display: flex;
+        gap: 7px;
+      }
+      .carousel-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted2);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .carousel-dot.active {
+        background: var(--green);
+        transform: scale(1.3);
+      }
+      .carousel-arrows {
+        display: flex;
+        gap: 8px;
+      }
+      .carousel-arrow {
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--s1);
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .carousel-arrow:hover {
+        border-color: var(--muted2);
+        color: var(--text);
+      }
+      .carousel-arrow svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+      }
+
+      /* ─── PROJECTS ─── */
+      #projects {
+        padding: 110px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .projects-header {
+        margin-bottom: 3.5rem;
+      }
+      .projects-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        background: var(--black);
+        transition: background 0.2s;
+        cursor: default;
+      }
+      .project-card:hover {
+        background: var(--s1);
+      }
+
+      /* ── PROJECT IMAGE PLACEHOLDER ──
+       Replace .project-img-placeholder with:
+       <img src="your-screenshot.jpg" alt="Project name screenshot" class="project-img" />
+       Recommended: 16:9 ratio, minimum 840×472 px, cropped to hero view of the app. ── */
+      .project-img-placeholder {
+        aspect-ratio: 4 / 3;
+        background: var(--s2);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+      }
+      .project-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-right: 1px solid var(--border);
+        display: block;
+      }
+      .pimg-label {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted2);
+      }
+      .pimg-icon {
+        width: 32px;
+        height: 32px;
+        stroke: var(--muted2);
+      }
+
+      .project-content {
+        padding: 2.25rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .project-top {
+      }
+      .project-num {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+      }
+      .project-name {
+        font-family: var(--display);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+      }
+      .project-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 1.25rem;
+      }
+      .project-outcome {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--green);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+      }
+      .project-outcome::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        background: var(--green);
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 5px;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 1.75rem;
+      }
+      .ptag {
+        font-size: 11px;
+        color: var(--muted);
+        background: var(--s2);
+        border: 1px solid var(--border);
+        padding: 3px 9px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+      }
+      .project-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .plink {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        transition: color 0.15s;
+      }
+      .plink:hover {
+        color: var(--green);
+      }
+      .plink svg {
+        width: 13px;
+        height: 13px;
+        stroke: currentColor;
+        flex-shrink: 0;
+      }
+      .live-pill {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--black);
+        background: var(--green);
+        padding: 3px 9px;
+        border-radius: 3px;
+      }
+
+      /* ─── STACK ─── */
+      #stack {
+        padding: 110px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .stack-header {
+        margin-bottom: 3.5rem;
+      }
+      .stack-sub {
+        font-size: 16px;
+        color: var(--muted);
+        margin-top: 1rem;
+        line-height: 1.7;
+      }
+      .stack-layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .stack-categories {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .stack-cat {
+        background: var(--black);
+        padding: 1.5rem 1.75rem;
+      }
+      .stack-cat-name {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 0.875rem;
+      }
+      .stack-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .stag {
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--s1);
+        border: 1px solid var(--border);
+        padding: 4px 10px;
+        border-radius: 4px;
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .stag:hover {
+        border-color: var(--muted2);
+        color: var(--text);
+      }
+      .stag.featured {
+        color: var(--white);
+        border-color: var(--muted2);
+      }
+
+      .security-card {
+        background: var(--green-bg);
+        border: 1px solid #1d4a1e;
+        border-radius: 10px;
+        padding: 1.75rem;
+      }
+      .security-card-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .security-badge {
+        width: 36px;
+        height: 36px;
+        background: #102012;
+        border: 1px solid #2a5e2c;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .security-badge svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--green);
+      }
+      .security-card-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--white);
+      }
+      .security-card-sub {
+        font-size: 11px;
+        color: #4a8c4c;
+        margin-top: 1px;
+      }
+      .security-card-body {
+        font-size: 13px;
+        color: #4a8c4c;
+        line-height: 1.65;
+        margin-bottom: 1.25rem;
+      }
+      .security-card-body strong {
+        color: #7dc47f;
+        font-weight: 500;
+      }
+      .security-points {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .security-point {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #4a8c4c;
+      }
+      .security-point::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        background: var(--green);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ─── CONTACT ─── */
+      #contact {
+        padding: 110px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .contact-heading {
+        font-family: var(--display);
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+        color: var(--white);
+        margin-bottom: 1.25rem;
+      }
+      .contact-heading em {
+        font-style: normal;
+        color: var(--green);
+      }
+      .contact-body {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 2.25rem;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .clink {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.15s;
+      }
+      .clink:hover {
+        color: var(--text);
+      }
+      .clink svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        flex-shrink: 0;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .form-group label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .form-group input,
+      .form-group textarea {
+        background: var(--s1);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 11px 14px;
+        font-family: var(--sans);
+        font-size: 14px;
+        color: var(--text);
+        outline: none;
+        transition: border-color 0.15s;
+        resize: none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--muted2);
+      }
+      .form-group textarea {
+        height: 110px;
+      }
+      .form-note {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      /* NOTE: Wire up the form with your preferred email service.
+       Options: Formspree (formspree.io), Web3Forms, or Netlify Forms.
+       Set action="https://formspree.io/f/YOUR_ID" method="POST" on the <form> tag. */
+
+      /* ─── FOOTER ─── */
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.75rem 2rem;
+      }
+      .footer-left {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .footer-right {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .footer-right a {
+        color: var(--muted);
+        transition: color 0.15s;
+      }
+      .footer-right a:hover {
+        color: var(--green);
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 860px) {
+        nav {
+          padding: 0 1.25rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .nav-hamburger {
+          display: flex;
+        }
+
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .hero-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .photo-placeholder,
+        .about-photo {
+          max-width: 320px;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card {
+          grid-template-columns: 1fr;
+        }
+        .project-img-placeholder,
+        .project-img {
+          aspect-ratio: 16 / 9;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .stack-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .hero-stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════ -->
+    <nav id="main-nav">
+      <a href="logo.jpeg" class="nav-logo">
+        <!-- ── LOGO ──────────────────────────────────────────────
+         Replace the <div class="logo-placeholder"> below with
+         your actual logo. Paste an <img> or inline <svg> here.
+         Keep it at roughly 32 × 32 px.
+    ─────────────────────────────────────────────────────── -->
+        <img src="logo.jpeg" alt="LOGO" aria-hidden="true" />
+
+        Sikuche Callagan
       </a>
-      <a href="#contact" class="btn-ghost">Get in touch</a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-num">4+</div>
-        <div class="stat-label">Years building</div>
-      </div>
-      <div>
-        <div class="stat-num">10+</div>
-        <div class="stat-label">Projects shipped</div>
-      </div>
-      <div>
-        <div class="stat-num">1</div>
-        <div class="stat-label">Live SaaS product</div>
-      </div>
-      <div>
-        <div class="stat-num">3</div>
-        <div class="stat-label">Paid clients</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <p class="section-label">About</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a full-stack engineer based in Nairobi, Kenya — currently in my final year at Machakos University and on industrial attachment at Vintex Technologies. I started building real products in 2022 and haven't looked back since.</p>
-        <p>My primary stack is <strong>MERN</strong> — I build full-stack web applications with React, Node.js, Express, and MongoDB, and extend into <strong>PostgreSQL/Supabase</strong> for multi-tenant SaaS architectures. I also work in PHP/CodeIgniter 4, Django, and Bootstrap for the right projects.</p>
-        <p>I don't just write features — I think about <strong>data architecture, scalability, and edge cases</strong> before writing the first line. Security isn't an afterthought in my code; it's baked into how I design systems from the start.</p>
-        <p>Currently: founder of <strong>Vantrex GX</strong>, building ClipMaster — a multi-tenant barbershop SaaS serving live paying clients.</p>
-      </div>
-      <div class="about-highlights">
-        <div class="highlight-item">
-          <div class="highlight-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact" class="btn-cta">Hire me</a></li>
+      </ul>
+
+      <button
+        class="nav-hamburger"
+        id="hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div
+      class="mobile-menu"
+      id="mobile-menu"
+      role="dialog"
+      aria-label="Navigation"
+    >
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#services" onclick="closeMenu()">Services</a>
+      <a href="#projects" onclick="closeMenu()">Work</a>
+      <a href="#stack" onclick="closeMenu()">Stack</a>
+      <a href="#contact" class="btn-cta" onclick="closeMenu()">Hire me</a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+    <section id="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to new projects
           </div>
+
+          <h1
+            class="hero-h1"
+            aria-label="I build the product. Then I try to break it."
+          >
+            <span class="line"
+              ><span class="inner">Turning complex ideas.</span></span
+            >
+            <span class="line"
+              ><span class="inner"><em>into secure, </em></span></span
+            >
+            <span class="line"
+              ><span class="inner"><em>production-ready software.</em></span></span
+            >
+          </h1>
+
+          <p class="hero-sub">
+            Full-stack engineer and security researcher based in Nairobi. I
+            build web products that scale with your business, hold under real
+            pressure, and get handed off with documentation not excuses.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">
+              View my work
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn-ghost">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero-stats reveal reveal-delay-2">
+          <div class="stat-item">
+            <div class="stat-num" data-target="3">0</div>
+            <div class="stat-label">Years building</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="10">0</div>
+            <div class="stat-label">Projects shipped</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Clients</div>
+          </div>
+          <div class="stat-security">
+            <div class="stat-security-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="stat-security-text">
+              <strong>Active security researcher</strong><br />
+              Web security and attack surface analysis
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     MARQUEE
+═══════════════════════════════════════════════ -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <!-- Repeated twice for seamless loop -->
+          <span class="marquee-item">React</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Node.js</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Express</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">MongoDB</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">PostgreSQL</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Supabase</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">REST APIs</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Row Level Security</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Web Security</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Multi-tenant SaaS</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Vercel</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Git</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Linux</span
+          ><span class="marquee-dot"></span>
+          <!-- duplicate -->
+          <span class="marquee-item">React</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Node.js</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Express</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">MongoDB</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">PostgreSQL</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Supabase</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">REST APIs</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Row Level Security</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Web Security</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Multi-tenant SaaS</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Vercel</span
+          ><span class="marquee-dot"></span>
+          <span class="marquee-item">Git</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Linux</span
+          ><span class="marquee-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════ -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left">
+            <p class="eyebrow reveal">About</p>
+            <p class="about-lead reveal reveal-delay-1">
+              I've stayed up at 2am because something was wrong. I've called a
+              client back with good news. That's the job I signed up for.
+            </p>
+            <div class="about-body reveal reveal-delay-2">
+              <p>
+                I'm a Full-stack engineer with a security-first mindset. 
+                Since 2023, I have built and hardened production-ready applications, 
+                including a B2B SaaS automation tool, a high-traffic real estate marketplace, 
+                and a secure retail POS system. My core architecture relies on the
+                <strong>MERN</strong> stack (React, Node.js, Express, and MongoDB), scaled up 
+                with <strong>PostgreSQL and Supabase</strong> for heavy relational data 
+                and airtight backend security
+              </p>
+              <p>
+                What sets me apart is the security layer. I'm an active web
+                security researcher and I approach every codebase looking for
+                what can be exploited before someone else does. That mindset
+                shows up in how I design authentication, how I structure
+                database access, and what I think about before the first line
+                gets written.
+              </p>
+              <p>
+                I work best with founders and businesses who want a developer
+                that genuinely cares whether the product succeeds. I ask
+                uncomfortable questions early so we are not fixing them late. I
+                write real documentation. 
+              </p>
+            </div>
+          </div>
+
+          
+
+            <div class="highlight-cards">
+              <div class="hcard reveal reveal-delay-1">
+                <div class="hcard-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hcard-title">Security aware from day one</div>
+                  <div class="hcard-desc">
+                    I research attack surfaces. That means your app benefits
+                    from the same thinking attackers use before they get the
+                    chance.
+                  </div>
+                </div>
+              </div>
+              <div class="hcard reveal reveal-delay-2">
+                <div class="hcard-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hcard-title">Multi-tenant SaaS architecture</div>
+                  <div class="hcard-desc">
+                    Built and deployed ClipMaster with real tenant isolation
+                    using Supabase RLS and subscription billing. I know what
+                    that means in production.
+                  </div>
+                </div>
+              </div>
+              <div class="hcard reveal reveal-delay-3">
+                <div class="hcard-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="hcard-title">I deliver to real people</div>
+                  <div class="hcard-desc">
+                    A retail team uses my POS daily. Property clients manage
+                    listings with my platform. Barbershop owners run
+                    subscriptions through my SaaS. Real stakes.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════ -->
+    <section id="services">
+      <div class="container">
+        <div class="services-header">
+          <p class="eyebrow reveal">Services</p>
+          <h2 class="section-title reveal reveal-delay-1">
+            What I build for you
+          </h2>
+          <p class="services-sub reveal reveal-delay-2">
+            Three types of work I do best, not because they are the only things
+            I can do, but because they are the ones I have shipped and can stand
+            behind.
+          </p>
+        </div>
+        <div class="services-grid reveal reveal-delay-1">
+          <div class="service-item">
+            <div class="service-num">01</div>
+            <div class="service-name">SaaS platforms</div>
+            <div class="service-desc">
+              Multi-tenant web apps with real subscription logic, database-level
+              tenant isolation, role-based access, and dashboards that make
+              sense to the people who open them every day. Built to grow without
+              being rebuilt.
+            </div>
+            <div class="service-tag">React + Supabase + PostgreSQL</div>
+          </div>
+          <div class="service-item">
+            <div class="service-num">02</div>
+            <div class="service-name">Business web apps</div>
+            <div class="service-desc">
+              Real estate portals, point-of-sale systems, admin dashboards, and
+              internal tools. Designed for the staff who will actually use them,
+              not just for a demo. Fast enough to feel instant. Stable enough to
+              trust.
+            </div>
+            <div class="service-tag">MERN stack + REST APIs</div>
+          </div>
+          <div class="service-item">
+            <div class="service-num">03</div>
+            <div class="service-name">Secure API backends</div>
+            <div class="service-desc">
+              REST APIs built with the assumption that someone will try to
+              misuse them. Rate limiting, auth flows, input validation, and a
+              security researcher's review on every endpoint. Your data does not
+              leave through a gap I left open.
+            </div>
+            <div class="service-tag">Node.js + Express + Security</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════ -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="testimonials-header">
+          <p class="eyebrow reveal">Testimonials</p>
+          <h2 class="section-title reveal reveal-delay-1">What clients say</h2>
+          <p class="testimonials-sub reveal reveal-delay-2">
+            Real words from real people who hired me to build something that
+            mattered to their business.
+          </p>
+        </div>
+
+        <div
+          class="carousel-container reveal reveal-delay-1"
+          id="testimonial-carousel"
+        >
+          <div
+            class="carousel-track"
+            role="region"
+            aria-label="Client testimonials"
+            aria-live="polite"
+          >
+            <!-- ══════════════════════════════════════════════
+             TESTIMONIAL 1 — Replace with real client quote
+             Steps:
+             1. Replace the quote between the <p class="t-body"> tags
+             2. Replace [Client Name] with the client's real name
+             3. Replace [Role, Company] with their title and company
+             4. Replace the .t-avatar div with:
+                <img src="client1.jpg" alt="[Client Name]" class="t-avatar-img" />
+             ══════════════════════════════════════════════ -->
+            <div
+              class="testimonial-slide"
+              role="group"
+              aria-label="Testimonial 1 of 3"
+            >
+              <span class="t-quote-mark" aria-hidden="true">"</span>
+              <p class="t-body">
+                Add your first client quote here. What did they say about
+                working with you? What problem did you solve for them? A
+                sentence or two about the experience and the result goes a long
+                way toward building trust with the next client.
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  </svg>
+                </div>
+                <div class="t-meta">
+                  <div class="t-name">[Client Name]</div>
+                  <div class="t-role">[Role, Company]</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════
+             TESTIMONIAL 2 — Replace with real client quote
+        ══════════════════════════════════════════════ -->
+            <div
+              class="testimonial-slide"
+              role="group"
+              aria-label="Testimonial 2 of 3"
+            >
+              <span class="t-quote-mark" aria-hidden="true">"</span>
+              <p class="t-body">
+                Your second client quote goes here. Think of the client who was
+                most surprised by how smoothly the project went, or the one
+                whose business changed because of what you built. That story is
+                your strongest sales tool.
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  </svg>
+                </div>
+                <div class="t-meta">
+                  <div class="t-name">[Client Name]</div>
+                  <div class="t-role">[Role, Company]</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════
+             TESTIMONIAL 3 — Replace with real client quote
+        ══════════════════════════════════════════════ -->
+            <div
+              class="testimonial-slide"
+              role="group"
+              aria-label="Testimonial 3 of 3"
+            >
+              <span class="t-quote-mark" aria-hidden="true">"</span>
+              <p class="t-body">
+                Third testimonial placeholder. If you only have one or two
+                clients willing to provide a quote right now, that is fine —
+                delete the extra slides and update the dot count. One real
+                testimonial beats three empty placeholders.
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                  </svg>
+                </div>
+                <div class="t-meta">
+                  <div class="t-name">[Client Name]</div>
+                  <div class="t-role">[Role, Company]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <div
+              class="carousel-dots"
+              role="tablist"
+              aria-label="Testimonial navigation"
+            >
+              <button
+                class="carousel-dot"
+                role="tab"
+                aria-label="Slide 1"
+                data-index="0"
+              ></button>
+              <button
+                class="carousel-dot"
+                role="tab"
+                aria-label="Slide 2"
+                data-index="1"
+              ></button>
+              <button
+                class="carousel-dot"
+                role="tab"
+                aria-label="Slide 3"
+                data-index="2"
+              ></button>
+            </div>
+            <div class="carousel-arrows">
+              <button
+                class="carousel-arrow"
+                id="carousel-prev"
+                aria-label="Previous testimonial"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M19 12H5M12 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <button
+                class="carousel-arrow"
+                id="carousel-next"
+                aria-label="Next testimonial"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     PROJECTS
+═══════════════════════════════════════════════ -->
+    <section id="projects">
+      <div class="container">
+        <div class="projects-header">
+          <p class="eyebrow reveal">Selected work</p>
+          <h2 class="section-title reveal reveal-delay-1">
+            Projects that shipped
+          </h2>
+        </div>
+        <div class="projects-list">
+          <!-- ── PROJECT 1: ClipMaster ── -->
+          <article class="project-card reveal">
+            <!-- ── IMAGE ────────────────────────────────────────────────
+             Replace the <div class="project-img-placeholder"> with:
+             <img src="clipmaster-screenshot.jpg" alt="ClipMaster dashboard" class="project-img" />
+             Show the main dashboard or the most visually impressive screen.
+        ─────────────────────────────────────────────────────────── -->
+            <div class="project-img-placeholder" aria-hidden="true">
+              <svg
+                class="pimg-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+              <span class="pimg-label">Add screenshot</span>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <div class="project-num">Project 01</div>
+                <h3 class="project-name">ClipMaster</h3>
+                <p class="project-desc">
+                  Multi-tenant barbershop management SaaS. Handles appointments,
+                  transactions, recurring expenses, staff roles, and real-time
+                  dashboard analytics. Each barbershop is completely isolated at
+                  the database level using Supabase Row Level Security so one
+                  tenant can never see another's data.
+                </p>
+                <div class="project-outcome">
+                  Live product with paying clients across Nairobi at KES 1,500
+                  to 2,500 per month
+                </div>
+                <div class="project-tags">
+                  <span class="ptag">React</span>
+                  <span class="ptag">Vite</span>
+                  <span class="ptag">Node.js</span>
+                  <span class="ptag">Supabase</span>
+                  <span class="ptag">PostgreSQL</span>
+                  <span class="ptag">RLS</span>
+                  <span class="ptag">Multi-tenant</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <span class="live-pill">Live</span>
+                <a href="#" class="plink">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+                <!-- Add live URL: <a href="https://clipmaster.yourdomain.com" class="plink" target="_blank" rel="noopener"> Live site </a> -->
+              </div>
+            </div>
+          </article>
+
+          <!-- ── PROJECT 2: Hillersons Spaces ── -->
+          <article class="project-card reveal reveal-delay-1">
+            <!-- ── IMAGE: Replace with <img src="hillersons-screenshot.jpg" alt="Hillersons Spaces platform" class="project-img" /> ── -->
+            <div class="project-img-placeholder" aria-hidden="true">
+              <svg
+                class="pimg-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+              <span class="pimg-label">Add screenshot</span>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <div class="project-num">Project 02</div>
+                <h3 class="project-name">Hillersons Spaces</h3>
+                <p class="project-desc">
+                  Full-stack real estate platform built for a paying client.
+                  Property listings with image galleries, tenant inquiry
+                  management, and an admin dashboard for managing the full
+                  inventory. Search and filtering built to handle high-volume
+                  property data without slowing down.
+                </p>
+                <div class="project-outcome">
+                  Delivered for a paying client with full code ownership handoff
+                  and written documentation
+                </div>
+                <div class="project-tags">
+                  <span class="ptag">React</span>
+                  <span class="ptag">Node.js</span>
+                  <span class="ptag">Express</span>
+                  <span class="ptag">MongoDB</span>
+                  <span class="ptag">REST API</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="#" class="plink">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+                <!-- Add live URL when available -->
+              </div>
+            </div>
+          </article>
+
+          <!-- ── PROJECT 3: SteppinStyle POS ── -->
+          <article class="project-card reveal reveal-delay-2">
+            <!-- ── IMAGE: Replace with <img src="steppinstyle-screenshot.jpg" alt="SteppinStyle POS system" class="project-img" /> ── -->
+            <div class="project-img-placeholder" aria-hidden="true">
+              <svg
+                class="pimg-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+              <span class="pimg-label">Add screenshot</span>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <div class="project-num">Project 03</div>
+                <h3 class="project-name">SteppinStyle POS</h3>
+                <p class="project-desc">
+                  Point-of-sale system built for a retail client and used daily
+                  by non-technical staff. Inventory management, sales tracking,
+                  receipt generation, and end-of-day reporting. Designed with
+                  offline-resilient data handling so a network hiccup at the
+                  counter does not stop the queue.
+                </p>
+                <div class="project-outcome">
+                  Deployed and running in a live retail environment.
+                  Non-technical staff learned it in under an hour
+                </div>
+                <div class="project-tags">
+                  <span class="ptag">React</span>
+                  <span class="ptag">Node.js</span>
+                  <span class="ptag">Express</span>
+                  <span class="ptag">MongoDB</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="#" class="plink">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── PROJECT 4: CampusHub ── -->
+          <article class="project-card reveal reveal-delay-3">
+            <!-- ── IMAGE: Replace with <img src="campushub-screenshot.jpg" alt="CampusHub platform" class="project-img" /> ── -->
+            <div class="project-img-placeholder" aria-hidden="true">
+              <svg
+                class="pimg-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+              <span class="pimg-label">Add screenshot</span>
+            </div>
+            <div class="project-content">
+              <div class="project-top">
+                <div class="project-num">Project 04</div>
+                <h3 class="project-name">CampusHub</h3>
+                <p class="project-desc">
+                  Portfolio and project management platform for students and
+                  lecturers. Students store and present their academic work,
+                  receive peer and faculty feedback, and build a record of
+                  projects that employers can actually evaluate. Built the full
+                  architecture and led the implementation.
+                </p>
+                <div class="project-outcome">
+                  Gives students a verified, structured portfolio that travels
+                  with them into the job market
+                </div>
+                <div class="project-tags">
+                  <span class="ptag">CodeIgniter 4</span>
+                  <span class="ptag">PHP</span>
+                  <span class="ptag">MySQL</span>
+                  <span class="ptag">Bootstrap</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a href="#" class="plink">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                    />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  Case study
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     STACK
+═══════════════════════════════════════════════ -->
+    <section id="stack">
+      <div class="container">
+        <div class="stack-header">
+          <p class="eyebrow reveal">Technical stack</p>
+          <h2 class="section-title reveal reveal-delay-1">What I build with</h2>
+          <p class="stack-sub reveal reveal-delay-2">
+            MERN is my home. Everything else is used when it is the right tool,
+            not just the familiar one.
+          </p>
+        </div>
+        <div class="stack-layout">
+          <div class="stack-categories reveal">
+            <div class="stack-cat">
+              <div class="stack-cat-name">Frontend</div>
+              <div class="stack-tags">
+                <span class="stag featured">React</span>
+                <span class="stag featured">JavaScript</span>
+                <span class="stag">Vite</span>
+                <span class="stag">HTML / CSS</span>
+                <span class="stag">Tailwind</span>
+                <span class="stag">Bootstrap</span>
+              </div>
+            </div>
+            <div class="stack-cat">
+              <div class="stack-cat-name">Backend</div>
+              <div class="stack-tags">
+                <span class="stag featured">Node.js</span>
+                <span class="stag featured">Express</span>
+                <span class="stag">REST APIs</span>
+                <span class="stag">Django</span>
+                <span class="stag">CodeIgniter 4</span>
+              </div>
+            </div>
+            <div class="stack-cat">
+              <div class="stack-cat-name">Data</div>
+              <div class="stack-tags">
+                <span class="stag featured">MongoDB</span>
+                <span class="stag featured">PostgreSQL</span>
+                <span class="stag featured">Supabase</span>
+                <span class="stag">MySQL</span>
+                <span class="stag">Row Level Security</span>
+              </div>
+            </div>
+            <div class="stack-cat">
+              <div class="stack-cat-name">Tooling</div>
+              <div class="stack-tags">
+                <span class="stag">Git</span>
+                <span class="stag">GitHub</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="security-card reveal reveal-delay-1">
+            <div class="security-card-top">
+              <div class="security-badge" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <div class="security-card-name">Security research</div>
+                <div class="security-card-sub">
+                  Active web security researcher
+                </div>
+              </div>
+            </div>
+            <div class="security-card-body">
+              Most developers add security as an afterthought. I research it as
+              a discipline. That means every project gets
+              <strong>threat modeling before architecture decisions</strong>,
+              not a checklist before launch.
+            </div>
+            <div class="security-points">
+              <div class="security-point">
+                Input validation and sanitization
+              </div>
+              <div class="security-point">
+                Authentication and session management
+              </div>
+              <div class="security-point">
+                API rate limiting and abuse prevention
+              </div>
+              <div class="security-point">Database access control with RLS</div>
+              <div class="security-point">Dependency auditing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════════ -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
           <div>
-            <div class="highlight-title">Security-aware engineering</div>
-            <div class="highlight-desc">Active on HackerOne. I understand attack surfaces, which makes my code harder to break.</div>
+            <p class="eyebrow reveal">Contact</p>
+            <h2 class="contact-heading reveal reveal-delay-1">
+              Let's build<br /><em>something real.</em>
+            </h2>
+            <p class="contact-body reveal reveal-delay-2">
+              I am available for freelance projects web apps, SaaS platforms,
+              API development, or anything full-stack. I respond within 24
+              hours. If you have a project in mind, the best first step is a
+              short message describing what you are building and when you need
+              it.
+            </p>
+            <div class="contact-links reveal reveal-delay-3">
+              <a href="mailto:callagansikuche0@gmail.com" class="clink">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                callagansikuche0@gmail.com
+              </a>
+              <a
+                href="https://github.com/0xVantrex"
+                target="_blank"
+                rel="noopener"
+                class="clink"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+                github.com/0xVantrex
+              </a>
+              <a
+                href="https://linkedin.com/in/callagansikuche"
+                target="_blank"
+                rel="noopener"
+                class="clink"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                linkedin.com/in/callagansikuche
+              </a>
+              <div class="clink" style="cursor: default">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Nairobi, Kenya
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          </div>
-          <div>
-            <div class="highlight-title">Multi-tenant SaaS architecture</div>
-            <div class="highlight-desc">Built and deployed a live SaaS product. I understand tenant isolation, RLS, and subscription billing.</div>
-          </div>
-        </div>
-        <div class="highlight-item">
-          <div class="highlight-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <div>
-            <div class="highlight-title">Freelance track record</div>
-            <div class="highlight-desc">Real estate platforms, POS systems, enterprise portals — shipped for paying clients.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- STACK -->
-<section id="stack">
-  <div class="container">
-    <p class="section-label">Technical stack</p>
-    <h2 class="section-heading">What I build with</h2>
-    <div class="stack-grid">
-      <div class="stack-category">
-        <div class="stack-cat-label">Frontend</div>
-        <div class="stack-items">
-          <span class="tag">React</span>
-          <span class="tag">Vite</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">HTML/CSS</span>
-          <span class="tag">Bootstrap</span>
-          <span class="tag">Tailwind</span>
-        </div>
-      </div>
-      <div class="stack-category">
-        <div class="stack-cat-label">Backend</div>
-        <div class="stack-items">
-          <span class="tag">Node.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">Django</span>
-          <span class="tag">CodeIgniter 4</span>
-          <span class="tag">PHP</span>
-          <span class="tag">REST APIs</span>
-        </div>
-      </div>
-      <div class="stack-category">
-        <div class="stack-cat-label">Data</div>
-        <div class="stack-items">
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">Supabase</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Row-level security</span>
-        </div>
-      </div>
-      <div class="stack-category">
-        <div class="stack-cat-label">Tools and other</div>
-        <div class="stack-items">
-          <span class="tag">Git</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">Vercel</span>
-          <span class="tag">Linux</span>
-          <span class="tag">WAMP/LAMP</span>
-          <span class="tag">Cybersecurity</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        
+          <div data-fs-success></div>
+          <div data-fs-error></div>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <p class="section-label">Selected work</p>
-    <h2 class="section-heading">Projects that shipped</h2>
-    <div class="projects-list">
+          <form
+            id="contact-form"
+            class="contact-form reveal reveal-delay-2"
+          >
 
-      <!-- ClipMaster -->
-      <div class="project-card">
-        <div>
-          <div class="project-number">01</div>
-          <div class="project-name">ClipMaster</div>
-          <p class="project-desc">Multi-tenant barbershop management SaaS. Handles appointments, transactions, recurring expenses, staff roles, and real-time dashboard analytics. Built with tenant isolation at the database level using Supabase Row-Level Security.</p>
-          <div class="project-outcome">Live product with paying clients — KES 1,500–2,500/month subscriptions</div>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">Vite</span>
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">Supabase</span>
-            <span class="project-tag">PostgreSQL</span>
-            <span class="project-tag">Multi-tenant</span>
-            <span class="project-tag">RLS</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <span class="live-badge">Live</span>
-          <a href="#" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Barbara Letisha"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                data-fs-field
+                required
+            />
+
+            <span data-fs-error="email"></span>
+            </div>
+            <div class="form-group">
+              <label for="project">What are you building?</label>
+              <textarea
+                id="project"
+                name="project"
+                data-fs-field
+                placeholder="Tell me about your project: what it is, what stage you are at, and roughly when you need it done."
+                required
+              ></textarea>
+
+              <span data-fs-error="project"></span>
+            </div>
+
+            <!-- Optional -->
+            <input 
+            type="hidden" 
+            name="_subject" 
+            value="New Portfolio Contact Form Submission"
+            >
+
+            <button
+              type="submit"
+              data-fs-submit-btn
+              class="btn-primary"
+              style="width: 100%; justify-content: center"
+            >
+              Send message
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <p class="form-note">
+              No commitment required. I will respond within 24 hours with my
+              honest thoughts on the project.
+            </p>
+          </form>
         </div>
       </div>
+    </section>
 
-      <!-- Hillersons Spaces -->
-      <div class="project-card">
-        <div>
-          <div class="project-number">02</div>
-          <div class="project-name">Hillersons Spaces</div>
-          <p class="project-desc">Full-stack real estate platform for a freelance client. Property listings, image galleries, inquiry management, and an admin dashboard for managing inventory. Built to handle search, filtering, and high-volume property data cleanly.</p>
-          <div class="project-outcome">Delivered for a paying client — full ownership handoff with documentation</div>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">MongoDB</span>
-            <span class="project-tag">Express</span>
-            <span class="project-tag">REST API</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-        </div>
+    <!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+    <footer class="container">
+      <div class="footer-left">Sikuche Callagan &copy; 2026</div>
+      <div class="footer-right">
+        <a href="https://github.com/0xVantrex" target="_blank" rel="noopener"
+          >Vantrex Global</a
+        >
       </div>
+    </footer>
 
-      <!-- SteppinStyle POS -->
-      <div class="project-card">
-        <div>
-          <div class="project-number">03</div>
-          <div class="project-name">SteppinStyle POS</div>
-          <p class="project-desc">Point-of-sale system built for a retail client. Inventory management, sales tracking, receipt generation, and end-of-day reporting. Designed for reliability and offline-resilient data handling at the point of transaction.</p>
-          <div class="project-outcome">Deployed and used in a live retail environment by non-technical staff</div>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">MongoDB</span>
-            <span class="project-tag">Express</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
+    <!-- ═══════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════ -->
+    <script>
+      /* ─── NAV: hide on scroll down, show on scroll up ─── */
+      (function () {
+        const nav = document.getElementById("main-nav");
+        let lastY = 0;
+        let ticking = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              requestAnimationFrame(() => {
+                const y = window.scrollY;
+                if (y > 80) {
+                  nav.classList.toggle("hidden", y > lastY);
+                } else {
+                  nav.classList.remove("hidden");
+                }
+                lastY = y;
+                ticking = false;
+              });
+              ticking = true;
+            }
+          },
+          { passive: true },
+        );
+      })();
 
-      <!-- Vintex Portal -->
-      <div class="project-card">
-        <div>
-          <div class="project-number">04</div>
-          <div class="project-name">Enterprise staff portal</div>
-          <p class="project-desc">Internal enterprise portal built during industrial attachment at Vintex Technologies. Messaging system, subdomain-based routing, optimized database queries to eliminate redundant calls, and performance fixes across the full stack.</p>
-          <div class="project-outcome">Performance improvement — eliminated redundant DB calls causing slow page loads across the platform</div>
-          <div class="project-tags">
-            <span class="project-tag">CodeIgniter 4</span>
-            <span class="project-tag">PHP</span>
-            <span class="project-tag">MySQL</span>
-            <span class="project-tag">Bootstrap</span>
-            <span class="project-tag">WAMP</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="#" class="project-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Case study
-          </a>
-        </div>
-      </div>
+      /* ─── MOBILE MENU ─── */
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobile-menu");
+      function closeMenu() {
+        hamburger.classList.remove("open");
+        mobileMenu.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+      hamburger.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        hamburger.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      });
 
-    </div>
-  </div>
-</section>
+      /* ─── SCROLL REVEAL ─── */
+      (function () {
+        const els = document.querySelectorAll(".reveal");
+        if (!els.length) return;
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+      })();
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div>
-        <p class="section-label">Contact</p>
-        <h2 class="contact-heading">Let's build<br><em>something.</em></h2>
-        <p class="contact-sub">I'm available for freelance projects — web apps, SaaS builds, API development, or anything full-stack. Response within 24 hours.</p>
-        <a href="mailto:sikuche@vantrexgx.com" class="btn-primary" style="display: inline-flex;">
-          Send a message
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:sikuche@vantrexgx.com" class="contact-link-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          sikuche@vantrexgx.com
-        </a>
-        <a href="https://github.com/" class="contact-link-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          github.com/sikuchecallagan
-        </a>
-        <a href="https://linkedin.com/" class="contact-link-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          linkedin.com/in/sikuchecallagan
-        </a>
-        <div class="contact-link-item" style="cursor:default;">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Nairobi, Kenya — remote worldwide
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      /* ─── STAT COUNT-UP ─── */
+      (function () {
+        const nums = document.querySelectorAll(".stat-num[data-target]");
+        if (!nums.length) return;
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              const el = e.target;
+              const target = parseInt(el.dataset.target, 10);
+              const suffix = el.dataset.suffix || "+";
+              const duration = 1400;
+              const step = 16;
+              const steps = Math.round(duration / step);
+              let current = 0;
+              const timer = setInterval(() => {
+                current++;
+                const value = Math.round((current / steps) * target);
+                el.textContent = value + (current >= steps ? suffix : "");
+                if (current >= steps) clearInterval(timer);
+              }, step);
+              io.unobserve(el);
+            });
+          },
+          { threshold: 0.5 },
+        );
+        nums.forEach((n) => io.observe(n));
+      })();
 
-<!-- FOOTER -->
-<footer class="container">
-  <div class="footer-left">Sikuche Callagan &copy; 2025</div>
-  <div class="footer-right">Built with <span>Vantrex GX</span></div>
-</footer>
+      /* ─── TESTIMONIAL CAROUSEL ─── */
+      (function () {
+        const carousel = document.getElementById("testimonial-carousel");
+        if (!carousel) return;
+        const slides = [...carousel.querySelectorAll(".testimonial-slide")];
+        const dots = [...carousel.querySelectorAll(".carousel-dot")];
+        const prev = document.getElementById("carousel-prev");
+        const next = document.getElementById("carousel-next");
+        let current = 0;
+        let timer = null;
 
-</body>
+        function go(n) {
+          slides[current].classList.remove("active");
+          dots[current].classList.remove("active");
+          dots[current].setAttribute("aria-selected", "false");
+          current = (n + slides.length) % slides.length;
+          slides[current].classList.add("active");
+          dots[current].classList.add("active");
+          dots[current].setAttribute("aria-selected", "true");
+        }
+
+        function start() {
+          timer = setInterval(() => go(current + 1), 5500);
+        }
+        function stop() {
+          clearInterval(timer);
+        }
+
+        go(0);
+        start();
+
+        carousel.addEventListener("mouseenter", stop);
+        carousel.addEventListener("mouseleave", start);
+
+        prev.addEventListener("click", () => {
+          stop();
+          go(current - 1);
+          start();
+        });
+        next.addEventListener("click", () => {
+          stop();
+          go(current + 1);
+          start();
+        });
+
+        dots.forEach((dot, i) => {
+          dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          dot.addEventListener("click", () => {
+            stop();
+            go(i);
+            start();
+          });
+        });
+
+        /* Keyboard navigation */
+        carousel.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") {
+            stop();
+            go(current - 1);
+            start();
+          }
+          if (e.key === "ArrowRight") {
+            stop();
+            go(current + 1);
+            start();
+          }
+        });
+      })();
+
+    </script>
+    <script>
+window.formspree = window.formspree || function () {
+  (formspree.q = formspree.q || []).push(arguments);
+};
+
+formspree("initForm", {
+  formElement: "#contact-form",
+  formId: "mykqjezp"
+});
+</script>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  </body>
 </html>
